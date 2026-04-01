@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MyFitApp - Stats & Repas</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>MyFitApp 🥗</h1>
+            <div class="streak-container">
+                <span id="flame-icon">🔥</span>
+                <span id="streak-count">0</span> jours
+            </div>
+        </header>
+
+        <section class="goal-card">
+            <h2>Objectif du jour</h2>
+            <p id="daily-objective">Chargement...</p>
+            <button onclick="completeDay()" id="btn-complete">Objectif Atteint !</button>
+        </section>
+
+        <section class="tips-section">
+            <h3>Astuce de l'expert 💡</h3>
+            <p id="tip-text">"Bois 2L d'eau pour booster ton métabolisme."</p>
+        </section>
+
+        <nav class="bottom-nav">
+            <button>🏠</button>
+            <button>🍽️</button>
+            <button>📈</button>
+        </nav>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
+body {
+    font-family: 'Segoe UI', sans-serif;
+    background-color: #f0f2f5;
+    margin: 0;
+    display: flex;
+    justify-content: center;
+}
+
+.app-container {
+    width: 100%;
+    max-width: 400px;
+    height: 100vh;
+    background: white;
+    position: relative;
+    padding: 20px;
+    box-sizing: border-box;
+}
+
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.streak-container {
+    background: #fff0e6;
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: bold;
+    color: #ff4500;
+}
+
+.goal-card {
+    background: linear-gradient(135deg, #6e8efb, #a777e3);
+    color: white;
+    padding: 20px;
+    border-radius: 15px;
+    margin-top: 20px;
+    text-align: center;
+}
+
+#btn-complete {
+    background: white;
+    color: #6e8efb;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.bottom-nav {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    display: flex;
+    justify-content: space-around;
+    padding: 15px 0;
+    background: white;
+    border-top: 1px solid #ddd;
+}
+let streak = localStorage.getItem('streak') || 0;
+let lastUpdate = localStorage.getItem('lastUpdate');
+
+document.getElementById('streak-count').innerText = streak;
+
+function completeDay() {
+    const today = new Date().toDateString();
+    
+    if (lastUpdate === today) {
+        alert("Objectif déjà validé pour aujourd'hui ! ✨");
+        return;
+    }
+
+    // Calcul de la série
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+
+    if (lastUpdate === yesterday.toDateString() || streak == 0) {
+        streak++;
+    } else {
+        streak = 1; // On repart à zéro si un jour a été sauté
+    }
+
+    localStorage.setItem('streak', streak);
+    localStorage.setItem('lastUpdate', today);
+    
+    document.getElementById('streak-count').innerText = streak;
+    alert("Bravo ! Ta flamme grandit ! 🔥");
+}
+
+// Liste d'astuces aléatoires
+const tips = [
+    "Mange des protéines à chaque repas.",
+    "Privilégie les glucides complexes le midi.",
+    "Dors au moins 7h pour la récupération.",
+    "Le thé vert est un excellent antioxydant."
+];
+
+document.getElementById('tip-text').innerText = tips[Math.floor(Math.random() * tips.length)];
